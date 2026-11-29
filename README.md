@@ -6,14 +6,19 @@ A production-style Playwright API automation framework for testing the DummyJSON
 
 - tests/auth/login.spec.ts - login API test scenarios
 - tests/users/create-user.spec.ts - user creation API contract tests
+- tests/utils/apiClient.spec.ts - shared API client request behavior tests
 - api/auth.api.ts - reusable authentication API wrapper
 - api/users.api.ts - reusable user API wrapper
 - data/login.json - test data for login scenarios
 - data/user.json - test data for user creation scenarios
-- utils/apiClient.ts - reusable HTTP client abstraction
+- utils/apiClient.ts - shared JSON POST request helper
 - utils/responseValidator.ts - reusable response validation helpers
 - config/environment.ts - environment configuration
 - playwright.config.ts - Playwright configuration with HTML reporting
+
+## API Client Design
+
+The authentication and user API wrappers extend the shared `ApiClient`. It centralizes JSON POST request setup while returning Playwright's original `APIResponse`, so tests can continue validating status codes, response headers, timing, and response bodies.
 
 ## Installation
 

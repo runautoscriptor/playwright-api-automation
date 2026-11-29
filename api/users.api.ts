@@ -1,4 +1,5 @@
-import { APIRequestContext, APIResponse } from '@playwright/test';
+import type { APIResponse } from '@playwright/test';
+import { ApiClient } from '../utils/apiClient';
 
 export interface CreateUserPayload {
   firstName: string;
@@ -8,15 +9,8 @@ export interface CreateUserPayload {
   phone?: string;
 }
 
-export class UsersApi {
-  constructor(private readonly request: APIRequestContext) {}
-
-  async createUser(payload: CreateUserPayload): Promise<APIResponse> {
-    return this.request.post('/users/add', {
-      data: payload,
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+export class UsersApi extends ApiClient {
+  createUser(payload: CreateUserPayload): Promise<APIResponse> {
+    return this.post('/users/add', payload);
   }
 }
