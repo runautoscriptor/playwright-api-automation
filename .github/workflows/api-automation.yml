@@ -16,9 +16,13 @@ concurrency:
 
 jobs:
   validate:
-    name: Typecheck and API tests
+    name: Node.js ${{ matrix.node-version }} | Typecheck and API tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
 
     steps:
       - name: Check out repository
@@ -27,7 +31,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Install dependencies
@@ -43,7 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-api-test-results
+          name: playwright-api-test-results-node-${{ matrix.node-version }}
           path: |
             playwright-report/
             test-results/
